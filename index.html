@@ -62,11 +62,24 @@
   .altbtn { background: var(--card2); border: 1px solid var(--line); color: var(--text); }
   .altbtn.on { border-color: #38bdf8; color: #38bdf8; }
   .yt { background: #3a0d0d; border: 1px solid #7f1d1d; color: #fca5a5; }
-  .tracker { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .set { width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--line); background: var(--card2); color: var(--muted); font: inherit; font-weight: 800; cursor: pointer; }
-  .set.done { background: var(--ok); border-color: var(--ok); color: #052e16; }
-  .wt { display: flex; align-items: center; gap: 6px; margin-inline-start: auto; color: var(--muted); font-size: .9rem; }
-  .wt input { width: 74px; background: var(--card2); border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 8px; font: inherit; text-align: center; }
+  .tracker { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .srow, .thead { display: grid; grid-template-columns: 44px 1fr 1fr 48px; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .srow.nokg, .thead.nokg { grid-template-columns: 44px 1fr 48px; }
+  .thead { color: var(--muted); font-size: .82rem; margin-bottom: 4px; text-align: center; }
+  .sn { width: 44px; height: 44px; border-radius: 12px; background: var(--card2); display: grid; place-items: center; font-weight: 800; color: var(--muted); }
+  .srow input { width: 100%; min-width: 0; height: 44px; background: var(--card2); border: 1px solid var(--line); color: var(--text); border-radius: 12px; padding: 0 8px; font: inherit; font-size: 1.05rem; font-weight: 700; text-align: center; }
+  .srow input::placeholder { color: #475569; font-weight: 500; }
+  .set { width: 48px; height: 44px; border-radius: 12px; border: 2px solid var(--line); background: var(--card2); color: var(--muted); font: inherit; font-size: 1.2rem; font-weight: 800; cursor: pointer; }
+  .srow.done .set { background: var(--ok); border-color: var(--ok); color: #052e16; }
+  .srow.done .sn { background: #14532d; color: #bbf7d0; }
+  .srow.done input { border-color: #166534; }
+  .last { color: var(--muted); font-size: .88rem; margin-top: 2px; }
+  .last b { color: var(--text); font-weight: 700; }
+  .hday { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; }
+  .hday h3 { font-size: 1rem; color: var(--acc2); margin-bottom: 6px; }
+  .hex { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); font-size: .92rem; }
+  .hex:first-of-type { border-top: 0; }
+  .hex .sets { color: var(--muted); direction: ltr; text-align: left; }
   .reset { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 12px; padding: 8px 14px; font: inherit; cursor: pointer; }
   .progress { height: 8px; background: var(--card2); border-radius: 99px; overflow: hidden; margin: 6px 0 14px; }
   .progress i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .3s; }
@@ -107,7 +120,7 @@
         <li><b>الإحماء:</b> مشي بميلان ١٠ دقائق وتمرينين للركبة والحوض</li>
         <li><b>تمارين القوة:</b> ٦ تمارين حسب اليوم (A أو B)</li>
       </ol>
-      <p class="muted" style="margin-bottom:0">💡 في كل تمرين: اضغط على رقم الجولة لما تخلصها، يشتغل عدّاد الراحة تلقائياً، وسجّل الوزن اللي رفعته. التطبيق يحفظ كل شيء على جوالك.</p>
+      <p class="muted" style="margin-bottom:0">💡 في كل جولة: اكتب الوزن وعدد التكرارات واضغط ✓. يشتغل عدّاد الراحة تلقائياً، والجولة تنحفظ في «السجل» بالتاريخ. المرة الجاية تطلع لك أرقام آخر مرة عشان تعرف تزيد. كل شيء ينحفظ على جوالك.</p>
     </div>
   </section>
 
@@ -153,6 +166,13 @@
       </div>
     </div>
     <div id="list-prog"></div>
+  </section>
+
+  <section id="log">
+    <h2>📒 سجل التمارين</h2>
+    <p class="muted" style="margin-top:0">كل جولة تعلّم عليها ✓ تنحفظ هنا بالتاريخ، مع الوزن والتكرار.</p>
+    <div id="logList"></div>
+    <button class="reset" id="clearLog">🗑 مسح السجل كامل</button>
   </section>
 
   <section id="knee">
@@ -245,7 +265,7 @@ const PLAN = {
   prog: [{ id: 'negpull', sets: 3, reps: '4-6 (نزول ٥ ثواني)', rest: 120, noTrack: true }],
 };
 
-const TABS = [['week', 'الأسبوع'], ['warm', 'الإحماء'], ['A', 'تمرين A'], ['B', 'تمرين B'], ['prog', 'التدرّج'], ['knee', 'الركبة'], ['tips', 'نصائح']];
+const TABS = [['week', 'الأسبوع'], ['warm', 'الإحماء'], ['A', 'تمرين A'], ['B', 'تمرين B'], ['log', 'السجل'], ['prog', 'التدرّج'], ['knee', 'الركبة'], ['tips', 'نصائح']];
 
 const store = {
   get: (k, d) => { try { const v = localStorage.getItem('gym:' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
@@ -253,6 +273,66 @@ const store = {
 };
 const restTxt = (s) => ({ 30: '30 ث', 60: 'دقيقة', 90: 'دقيقة ونص', 120: 'دقيقتين', 150: 'دقيقتين ونص', 180: '3 دقائق' }[s] || s + ' ث');
 const toAr = (s) => String(s).replace(/(\d+)-(\d+)/g, '$1 إلى $2').replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+
+const toEn = (s) => String(s).replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const NOKG = ['plank', 'deadbug', 'abd', 'slr'];
+const BW = ['pushup', 'pullup', 'declpush', 'negpull'];
+const getCur = (w, idx, i) => store.get(`cur:${w}:${idx}:${i}`, null) || {};
+
+function logSet(id, i, val) {
+  const h = store.get('hist', {});
+  const d = today();
+  h[d] = h[d] || {};
+  const arr = h[d][id] || [];
+  arr[i] = val;
+  if (arr.some((x) => x)) h[d][id] = arr; else delete h[d][id];
+  if (!Object.keys(h[d]).length) delete h[d];
+  store.set('hist', h);
+  renderLog();
+}
+function lastSession(id) {
+  const h = store.get('hist', {});
+  const d = Object.keys(h).filter((k) => k < today() && h[k][id]).sort().pop();
+  return d ? { date: d, sets: h[d][id] } : null;
+}
+const fmtDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('ar', { weekday: 'long', day: 'numeric', month: 'long' });
+const fmtSet = (x, id) => {
+  if (!x) return '';
+  const r = x.reps || '?';
+  const u = id === 'plank' ? 'ث' : '';
+  return x.kg && +x.kg ? `${x.kg}kg × ${r}${u}` : `${r}${u}`;
+};
+
+function trackerHTML(w, idx, item, id) {
+  const nokg = NOKG.includes(id);
+  const last = lastSession(id);
+  const rows = Array.from({ length: item.sets }, (_, i) => {
+    const c = getCur(w, idx, i);
+    const l = last && last.sets[i];
+    return `<div class="srow ${nokg ? 'nokg' : ''} ${c.done ? 'done' : ''}" data-i="${i}">
+      <span class="sn">${toAr(i + 1)}</span>
+      ${nokg ? '' : `<input type="number" inputmode="decimal" step="0.5" min="0" data-f="kg" value="${c.kg || ''}" placeholder="${l && l.kg ? l.kg : (BW.includes(id) ? '0' : '—')}">`}
+      <input type="number" inputmode="numeric" min="0" data-f="reps" value="${c.reps || ''}" placeholder="${l && l.reps ? l.reps : '—'}">
+      <button class="set" data-set="${i}" aria-label="خلصت الجولة">✓</button>
+    </div>`;
+  }).join('');
+  return `<div class="tracker">
+    <div class="thead ${nokg ? 'nokg' : ''}"><span>الجولة</span>${nokg ? '' : `<span>${BW.includes(id) ? 'وزن إضافي (كغ)' : 'الوزن (كغ)'}</span>`}<span>${id === 'plank' ? 'الثواني' : 'التكرار'}</span><span></span></div>
+    ${rows}
+    ${last ? `<div class="last">آخر مرة (${fmtDate(last.date)}): <bdi dir="ltr"><b>${last.sets.filter(Boolean).map((x) => fmtSet(x, id)).join(' · ')}</b></bdi></div>` : ''}
+  </div>`;
+}
+
+function renderLog() {
+  const box = document.getElementById('logList');
+  if (!box) return;
+  const h = store.get('hist', {});
+  const days = Object.keys(h).sort().reverse();
+  if (!days.length) { box.innerHTML = '<div class="box muted">ما فيه شيء مسجل للحين. علّم ✓ على الجولات وأنت تتمرن وبتطلع هنا.</div>'; return; }
+  box.innerHTML = days.map((d) => `<div class="hday"><h3>${fmtDate(d)}</h3>${Object.entries(h[d]).map(([id, sets]) =>
+    `<div class="hex"><span>${EXS[id] ? EXS[id].ar : id}</span><span class="sets">${sets.filter(Boolean).map((x) => fmtSet(x, id)).join(' · ')}</span></div>`).join('')}</div>`).join('');
+}
 
 function card(w, item, idx) {
   const useAlt = item.alt && store.get(`alt:${w}:${idx}`, false);
@@ -282,10 +362,7 @@ function card(w, item, idx) {
         <a class="yt" target="_blank" rel="noopener" href="${yt(e.q)}">▶ شاهد الشرح على يوتيوب</a>
         ${item.alt ? `<button class="altbtn ${useAlt ? 'on' : ''}" data-act="alt">⇄ ${useAlt ? 'رجوع للأساسي: ' + EXS[item.id].ar : 'البديل: ' + EXS[item.alt].ar}</button>` : ''}
       </div>
-      ${item.noTrack ? '' : `<div class="tracker">
-        ${Array.from({ length: item.sets }, (_, i) => `<button class="set ${store.get(`set:${w}:${idx}:${i}`, false) ? 'done' : ''}" data-set="${i}">${toAr(i + 1)}</button>`).join('')}
-        ${['plank', 'pushup', 'pullup', 'deadbug', 'declpush', 'negpull'].includes(id) || w === 'warm' ? '' : `<label class="wt">الوزن (كغ)<input type="number" inputmode="decimal" step="0.5" min="0" data-wt="${id}" value="${store.get('wt:' + id, '')}"></label>`}
-      </div>`}
+      ${item.noTrack ? '' : trackerHTML(w, idx, item, id)}
     </div>`;
 
   const svg = el.querySelector('svg');
@@ -297,16 +374,29 @@ function card(w, item, idx) {
     else if (b.dataset.act === 'slow') { const s = svg.dataset.speed === '0.4'; svg.dataset.speed = s ? '1' : '0.4'; b.classList.toggle('on', !s); }
     else if (b.dataset.act === 'alt') { store.set(`alt:${w}:${idx}`, !useAlt); el.replaceWith(card(w, item, idx)); }
     else if (b.dataset.set !== undefined) {
-      const k = `set:${w}:${idx}:${b.dataset.set}`;
-      const v = !store.get(k, false);
-      store.set(k, v);
-      b.classList.toggle('done', v);
-      if (v && item.rest) startTimer(item.rest);
+      const i = +b.dataset.set;
+      const row = b.closest('.srow');
+      const c = getCur(w, idx, i);
+      c.done = !c.done;
+      if (c.done) {
+        // جولة بدون أرقام؟ نعبيها من آخر مرة
+        row.querySelectorAll('input').forEach((inp) => { if (inp.value === '' && inp.placeholder !== '' && inp.placeholder !== '—') inp.value = toEn(inp.placeholder); });
+        row.querySelectorAll('input').forEach((inp) => (c[inp.dataset.f] = inp.value));
+        if (item.rest) startTimer(item.rest);
+      }
+      store.set(`cur:${w}:${idx}:${i}`, c);
+      row.classList.toggle('done', c.done);
+      logSet(id, i, c.done ? { kg: c.kg || '', reps: c.reps || '' } : null);
       updateProg(w);
     }
   });
-  const inp = el.querySelector('input[data-wt]');
-  if (inp) inp.addEventListener('change', () => store.set('wt:' + inp.dataset.wt, inp.value));
+  el.querySelectorAll('.srow input').forEach((inp) => inp.addEventListener('change', () => {
+    const i = +inp.closest('.srow').dataset.i;
+    const c = getCur(w, idx, i);
+    c[inp.dataset.f] = inp.value;
+    store.set(`cur:${w}:${idx}:${i}`, c);
+    if (c.done) logSet(id, i, { kg: c.kg || '', reps: c.reps || '' });
+  }));
   return el;
 }
 
@@ -320,7 +410,7 @@ function updateProg(w) {
   const bar = document.getElementById('prog-' + w);
   if (!bar) return;
   let tot = 0, done = 0;
-  PLAN[w].forEach((it, i) => { if (it.noTrack) return; for (let s = 0; s < it.sets; s++) { tot++; if (store.get(`set:${w}:${i}:${s}`, false)) done++; } });
+  PLAN[w].forEach((it, i) => { if (it.noTrack) return; for (let s = 0; s < it.sets; s++) { tot++; if (getCur(w, i, s).done) done++; } });
   bar.style.width = (tot ? (100 * done) / tot : 0) + '%';
 }
 
@@ -362,12 +452,14 @@ TABS.forEach(([id, label]) => {
 document.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => go(b.dataset.go)));
 document.querySelectorAll('[data-reset]').forEach((b) => (b.onclick = () => {
   const w = b.dataset.reset;
-  if (!confirm('تمسح علامات الجولات لهذا التمرين؟ (الأوزان المسجلة تبقى)')) return;
-  PLAN[w].forEach((it, i) => { for (let s = 0; s < it.sets; s++) store.set(`set:${w}:${i}:${s}`, false); });
+  if (!confirm('تبدأ تمرين جديد؟ تنمسح الخانات، وكل الجولات المسجلة تبقى في «السجل».')) return;
+  PLAN[w].forEach((it, i) => { for (let s = 0; s < it.sets; s++) store.set(`cur:${w}:${i}:${s}`, {}); });
   renderList(w);
 }));
 
 ['warm', 'A', 'B', 'prog'].forEach(renderList);
+renderLog();
+document.getElementById('clearLog').onclick = () => { if (confirm('متأكد تبي تمسح السجل كامل؟ ما تقدر ترجعه.')) { store.set('hist', {}); renderLog(); } };
 const first = location.hash.slice(1);
 go(TABS.some((t) => t[0] === first) ? first : store.get('tab', 'week'));
 </script>
