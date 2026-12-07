@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>خطة القوة واللياقة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b1220; --card: #111a2e; --card2: #16213a; --line: #1f2b45;
+    --text: #e2e8f0; --muted: #94a3b8; --acc: #f97316; --acc2: #fb923c; --ok: #22c55e; --warn: #facc15;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Tajawal', system-ui, sans-serif; line-height: 1.7; }
+  a { color: var(--acc2); }
+  header { padding: 28px 18px 14px; max-width: 760px; margin: 0 auto; }
+  header h1 { margin: 0; font-size: 1.7rem; font-weight: 800; }
+  header h1 span { color: var(--acc); }
+  header p { margin: 4px 0 0; color: var(--muted); }
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(11,18,32,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 10px 14px; max-width: 760px; margin: 0 auto; scrollbar-width: none; }
+  nav .tabs::-webkit-scrollbar { display: none; }
+  nav button { flex: none; background: var(--card); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 7px 15px; font: inherit; font-weight: 700; font-size: .92rem; cursor: pointer; }
+  nav button.on { background: var(--acc); color: #111; border-color: var(--acc); }
+  main { max-width: 760px; margin: 0 auto; padding: 16px 14px 60px; }
+  section { display: none; }
+  section.on { display: block; }
+  h2 { font-size: 1.3rem; margin: 6px 0 12px; }
+  h3 { margin: 0; font-size: 1.12rem; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+  .muted { color: var(--muted); }
+  .note { background: #2a1a0b; border: 1px solid #7c2d12; border-radius: 12px; padding: 12px 14px; margin: 12px 0; }
+  .note.warn { background: #2a240b; border-color: #713f12; }
+  table.week { width: 100%; border-collapse: separate; border-spacing: 6px; }
+  table.week th { color: var(--muted); font-weight: 500; font-size: .9rem; }
+  table.week td { text-align: center; padding: 10px 0; border-radius: 10px; font-weight: 800; font-size: 1.15rem; }
+  td.a { background: #3b1d08; color: var(--acc2); }
+  td.b { background: #0c2a3b; color: #38bdf8; }
+  .startbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .startbtns button { padding: 14px; border-radius: 14px; border: 0; font: inherit; font-weight: 800; font-size: 1.05rem; cursor: pointer; }
+  .startbtns .a { background: var(--acc); color: #111; }
+  .startbtns .b { background: #38bdf8; color: #111; }
+
+  .ex { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; margin-bottom: 16px; }
+  .ex .stage { position: relative; background: linear-gradient(180deg, #0f1830, #111a2e); }
+  .ex svg { display: block; width: 100%; height: auto; }
+  .ex .num { position: absolute; top: 10px; right: 12px; background: var(--acc); color: #111; font-weight: 800; border-radius: 10px; min-width: 30px; text-align: center; padding: 0 8px; }
+  .ex .ctrl { position: absolute; top: 8px; left: 10px; display: flex; gap: 6px; }
+  .ex .ctrl button { background: rgba(17,26,46,.85); border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 3px 10px; font: inherit; font-size: .85rem; cursor: pointer; }
+  .ex .ctrl button.on { border-color: var(--acc); color: var(--acc2); }
+  .ex .body { padding: 14px 16px 16px; }
+  .ex .en { color: var(--muted); font-size: .85rem; direction: ltr; text-align: right; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .chip { background: var(--card2); border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; font-size: .9rem; }
+  .chip b { color: var(--acc2); }
+  .ex ul { margin: 6px 0 10px; padding-inline-start: 20px; }
+  .ex li { margin: 2px 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  .altbtn, .yt { border-radius: 12px; padding: 8px 14px; font: inherit; font-weight: 700; font-size: .92rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .altbtn { background: var(--card2); border: 1px solid var(--line); color: var(--text); }
+  .altbtn.on { border-color: #38bdf8; color: #38bdf8; }
+  .yt { background: #3a0d0d; border: 1px solid #7f1d1d; color: #fca5a5; }
+  .tracker { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .set { width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--line); background: var(--card2); color: var(--muted); font: inherit; font-weight: 800; cursor: pointer; }
+  .set.done { background: var(--ok); border-color: var(--ok); color: #052e16; }
+  .wt { display: flex; align-items: center; gap: 6px; margin-inline-start: auto; color: var(--muted); font-size: .9rem; }
+  .wt input { width: 74px; background: var(--card2); border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 8px; font: inherit; text-align: center; }
+  .reset { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 12px; padding: 8px 14px; font: inherit; cursor: pointer; }
+  .progress { height: 8px; background: var(--card2); border-radius: 99px; overflow: hidden; margin: 6px 0 14px; }
+  .progress i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .3s; }
+  .timer { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--acc); color: #111; font-weight: 800; border-radius: 999px; padding: 10px 22px; font-size: 1.1rem; box-shadow: 0 8px 30px rgba(0,0,0,.5); display: none; z-index: 20; cursor: pointer; }
+  .timer.show { display: block; }
+  ol, ul { padding-inline-start: 22px; }
+  .linklist a { display: inline-block; margin: 4px 0; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 10px 14px 40px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>خطة <span>القوة واللياقة</span></h1>
+  <p>٣ أيام بالأسبوع · Full Body · ساعة لكل تمرين</p>
+</header>
+
+<nav><div class="tabs" id="tabs"></div></nav>
+
+<main>
+  <section id="week">
+    <h2>📅 التوزيع الأسبوعي</h2>
+    <div class="box">
+      <p class="muted" style="margin-top:0">فيه تمرينين <b style="color:var(--acc2)">A</b> و <b style="color:#38bdf8">B</b> تبدّل بينهم، وبين كل تمرين والثاني يوم راحة.</p>
+      <table class="week">
+        <tr><th></th><th>اليوم ١</th><th>اليوم ٢</th><th>اليوم ٣</th></tr>
+        <tr><th>أسبوع ١</th><td class="a">A</td><td class="b">B</td><td class="a">A</td></tr>
+        <tr><th>أسبوع ٢</th><td class="b">B</td><td class="a">A</td><td class="b">B</td></tr>
+      </table>
+      <p class="muted">مثال على الأيام: السبت، الاثنين، الأربعاء.</p>
+      <div class="startbtns">
+        <button class="a" data-go="A">ابدأ تمرين A</button>
+        <button class="b" data-go="B">ابدأ تمرين B</button>
+      </div>
+    </div>
+    <div class="box">
+      <h3>ترتيب كل تمرين</h3>
+      <ol>
+        <li><b>الإحماء:</b> مشي بميلان ١٠ دقائق وتمرينين للركبة والحوض</li>
+        <li><b>تمارين القوة:</b> ٦ تمارين حسب اليوم (A أو B)</li>
+      </ol>
+      <p class="muted" style="margin-bottom:0">💡 في كل تمرين: اضغط على رقم الجولة لما تخلصها، يشتغل عدّاد الراحة تلقائياً، وسجّل الوزن اللي رفعته. التطبيق يحفظ كل شيء على جوالك.</p>
+    </div>
+  </section>
+
+  <section id="warm">
+    <h2>🔥 الإحماء (١٥ دقيقة تقريباً)</h2>
+    <div id="list-warm"></div>
+    <div class="note">بعد الإحماء سوِّ جولة خفيفة من أول تمرين قوة بوزن خفيف.</div>
+  </section>
+
+  <section id="A">
+    <h2>🅰️ تمرين A</h2>
+    <div class="progress"><i id="prog-A"></i></div>
+    <div id="list-A"></div>
+    <button class="reset" data-reset="A">↺ مسح الجولات (لتمرين جديد)</button>
+  </section>
+
+  <section id="B">
+    <h2>🅱️ تمرين B</h2>
+    <div class="progress"><i id="prog-B"></i></div>
+    <div id="list-B"></div>
+    <button class="reset" data-reset="B">↺ مسح الجولات (لتمرين جديد)</button>
+  </section>
+
+  <section id="prog">
+    <h2>📈 طريقة التدرّج</h2>
+    <div class="box">
+      <h3>أول أسبوعين: مرحلة الرجوع</h3>
+      <p>استخدم أوزان خفيفة، وخلّ عندك <b>٣ تكرارات احتياط</b> في آخر كل جولة. الهدف إن جسمك يتعود ويختفي التكسير، وهذا اللي يخليك تكمّل.</p>
+      <h3>بعدها</h3>
+      <p>لما توصل لأعلى رقم في نطاق التكرار في <b>كل الجولات</b> بأداء نظيف، زِد الوزن:</p>
+      <ul>
+        <li>تمارين الجزء العلوي: <b>+٢.٥ كغ</b> (أو الدنبل اللي بعده)</li>
+        <li>تمارين الرجل والديدلفت: <b>+٥ كغ</b></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>🤸 تطوّر الكالستنكس</h3>
+      <p><b>العقلة:</b> إذا ما تقدر تسوي ٥، ابدأ بالعقلة السلبية (تطلع بقفزة وتنزل في ٥ ثواني). ولما توصل ٣ × ١٠، أضف وزن بدنبل بين رجليك.</p>
+      <p><b>الضغط:</b> عادي، بعدها بأرجل مرفوعة، بعدها Diamond، وبعدها Archer.</p>
+      <div class="linklist">
+        <a class="yt" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=diamond+push+up+form">▶ Diamond Push-ups</a>
+        <a class="yt" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=archer+push+up+tutorial">▶ Archer Push-ups</a>
+      </div>
+    </div>
+    <div id="list-prog"></div>
+  </section>
+
+  <section id="knee">
+    <h2>🦵 قواعد حماية الركبة</h2>
+    <div class="box">
+      <ul>
+        <li><b>مقياس الألم من ٠ إلى ١٠:</b> إذا الألم ٣ أو أقل أثناء التمرين، وراح خلال ٢٤ ساعة، فهذا مقبول. أكثر من كذا خفّف الوزن أو قصّر مدى الحركة.</li>
+        <li>السكوات للبنش يتحكم في العمق. ابدأ ببنش عالي، ومع الوقت انزل أعمق إذا ما فيه ألم.</li>
+        <li>ابتعد حالياً عن: القفز، السكوات العميق الثقيل، وجهاز مد الرجل (Leg Extension) بوزن ثقيل.</li>
+        <li>لما تسوق مسافة طويلة: وقّف كل ساعة ومدّ رجولك، وخل كرسي السيارة بحيث ما تكون ركبتك مثنية كثير.</li>
+        <li>في الصعود على البنش: ابدأ بارتفاع منخفض، وخل ركبتك على خط أصابع رجلك.</li>
+      </ul>
+    </div>
+    <div class="note warn">⚠️ راجع أخصائي علاج طبيعي يقيّم الركبتين ويقيس الفرق في القوة بين الرجلين. وإذا جاك ألم حاد أو انتفاخ أو حسيت إن الركبة "تفلت"، وقّف تمارين الرجل وراجع على طول.</div>
+  </section>
+
+  <section id="tips">
+    <h2>🧠 عشان تستمر هالمرة</h2>
+    <div class="box">
+      <ul>
+        <li><b>الخطة البديلة:</b> إذا يومك زحمة لا تلغي التمرين. سوِّ أول ٣ تمارين فقط (٣٠ دقيقة). تمرين ناقص أحسن من ولا شيء.</li>
+        <li><b>الجيم مزدحم؟</b> كل تمرين بالبار له بديل بالدنابل أو الأجهزة. اضغط زر «البديل».</li>
+        <li><b>سجّل أوزانك</b> في خانة الوزن تحت كل تمرين، وراجع تقدّمك كل أسبوع.</li>
+        <li><b>الأكل:</b> حاول توصل تقريباً لـ ١١٠ إلى ١٢٠ غرام بروتين يومياً، وخل أكلك أكثر من حرقك بشوي.</li>
+        <li><b>النوم:</b> ٧ ساعات أو أكثر، لأن القوة تُبنى وأنت نايم.</li>
+        <li>صوّر نفسك وأنت تسوي السكوات والديدلفت، وقارن أداءك بالفيديوهات.</li>
+      </ul>
+      <p class="muted" style="margin-bottom:0">قنوات موثوقة للشرح: Jeff Nippard · Athlean-X · Squat University (ممتازة لمشاكل الركبة) · Thenx للكالستنكس.</p>
+    </div>
+    <div class="box">
+      <h3>بعد ٦ إلى ٨ أسابيع</h3>
+      <p style="margin-bottom:0">طوّر البرنامج: زيادة أوزان، تمارين كالستنكس أقوى مثل Dips وL-sit، وممكن يوم رابع.</p>
+    </div>
+  </section>
+</main>
+
+<div class="timer" id="timer" title="اضغط للإيقاف"></div>
+<footer>الرسوم توضيحية مبسطة. شوف فيديو يوتيوب لكل تمرين للتفاصيل.</footer>
+
+<script src="anim.js"></script>
+<script>
+const yt = (q) => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+
+const EXS = {
+  walk:    { ar: 'مشي بميلان على السير', en: 'Incline Treadmill Walk', q: 'incline treadmill walking', cues: ['الميلان من ٥ إلى ١٠، والسرعة تخليك تتنفس بسرعة لكن تقدر تتكلم', 'لا تمسك اليدين في الجهاز، خلّ يدينك تتحرك طبيعي'] },
+  abd:     { ar: 'رفع الرجل الجانبي وأنت مستلقي على جنبك', en: 'Side-Lying Hip Abduction', q: 'side lying hip abduction proper form', cues: ['استلقِ على جنبك، والرجل اللي تحت ممكن تثنيها شوي للثبات', 'ارفع الرجل اللي فوق وهي مفرودة، والكعب يقود الحركة وأصابع رجلك للأمام', 'لا تلف الحوض لورا، وانزل ببطء', 'يقوّي عضلات جانب الحوض، وضعفها من أشهر أسباب ألم الصابونة'] },
+  slr:     { ar: 'رفع الرجل المفرودة', en: 'Straight Leg Raise', q: 'straight leg raise ACL rehab', cues: ['شدّ عضلة الفخذ قبل ما ترفع، والرجل مفرودة تماماً', 'ارفعها لين تصير بمستوى ركبة الرجل الثانية، وثبّت ثانية', 'ابدأ بالرجل اليمين'] },
+  boxsq:   { ar: 'سكوات بالبار للبنش', en: 'Barbell Box Squat', q: 'box squat to bench form', cues: ['ارجع بالحوض لورا كأنك بتجلس', 'المس البنش بخفة بدون ما ترتاح عليه، وبعدها قوم', 'ركبتك على خط أصابع رجلك، وصدرك مرفوع'] },
+  gobsq:   { ar: 'سكوات بالدنبل للبنش', en: 'Goblet Box Squat', q: 'goblet box squat dumbbell', cues: ['الدنبل ملاصق لصدرك، وظهرك مستقيم', 'انزل لين تلمس البنش وقوم'] },
+  bench:   { ar: 'بنش برس بالبار', en: 'Barbell Bench Press', q: 'bench press proper form', cues: ['لوحي الكتف مضمومين لورا، ورجولك ثابتة على الأرض', 'البار ينزل على أسفل الصدر', 'الأكواع بزاوية ٤٥ درجة تقريباً عن جسمك'] },
+  dbbench: { ar: 'بنش برس بالدنابل', en: 'Dumbbell Bench Press', q: 'dumbbell bench press form', cues: ['انزل ببطء لين الدنابل تكون بمستوى صدرك', 'الأكواع بزاوية ٤٥ درجة تقريباً عن جسمك'] },
+  pullup:  { ar: 'عقلة', en: 'Pull-ups', q: 'pull up proper form tutorial', cues: ['ابدأ بسحب الكتفين لتحت', 'طلّع صدرك للبار، وانزل لين تنفرد يدينك', 'إذا ما تقدر تسوي ٥: سوِّ العقلة السلبية (في صفحة التدرّج)'] },
+  negpull: { ar: 'عقلة سلبية', en: 'Negative Pull-ups', q: 'negative pull ups tutorial', cues: ['اطلع بقفزة أو على كرسي لين يصير ذقنك فوق البار', 'انزل ببطء في ٥ ثواني', 'نفس الجولات: ٣ × ٤-٦'] },
+  latpd:   { ar: 'جهاز سحب الظهر', en: 'Lat Pulldown', q: 'lat pulldown proper form', cues: ['اسحب البار لأعلى صدرك', 'لا ترجع بجسمك لورا كثير، وارجع ببطء'] },
+  rdl:     { ar: 'رومانيان ديدلفت بالدنابل', en: 'Dumbbell Romanian Deadlift', q: 'dumbbell romanian deadlift form', cues: ['ادفع الحوض لورا، والركبة مثنية شوي وثابتة', 'الدنابل قريبة من رجولك، وظهرك مستقيم', 'تحس بشد في عضلات ورا الفخذ'] },
+  pushup:  { ar: 'ضغط', en: 'Push-ups', q: 'push up proper form', cues: ['جسمك خط مستقيم من الراس للكعب', 'الصدر يقرب من الأرض، والأكواع للخلف مو للجنب'] },
+  plank:   { ar: 'بلانك', en: 'Plank', q: 'plank proper form', cues: ['اعصر البطن والمؤخرة', 'لا تخلي الحوض ينزل أو يرتفع'] },
+  deadlift:{ ar: 'ديدلفت بالبار', en: 'Barbell Deadlift', q: 'conventional deadlift proper form', cues: ['البار ملاصق لساقك وفوق منتصف القدم', 'ظهرك مستقيم وصدرك مرفوع', 'ادفع الأرض برجولك، والبار يمشي قريب من جسمك'] },
+  ohp:     { ar: 'ضغط أكتاف بالدنابل جالس', en: 'Seated Dumbbell Shoulder Press', q: 'seated dumbbell shoulder press form', cues: ['ظهرك ملاصق للبنش', 'ادفع لفوق ولا تقفل الأكواع بقوة', 'انزل لين تصير الدنابل بمستوى أذنك'] },
+  row:     { ar: 'سحب دنبل بيد وحدة', en: 'One-Arm Dumbbell Row', q: 'one arm dumbbell row form', cues: ['ركبة ويد على البنش، وظهرك مستوي', 'اسحب الدنبل باتجاه الحوض مو الصدر', 'ارجع ببطء لين تنفرد يدك'] },
+  stepup:  { ar: 'صعود على البنش بالدنابل', en: 'Dumbbell Step-up', q: 'dumbbell step up form', cues: ['اطلع بقوة الرجل اللي فوق، بدون ما تدفع بالرجل اللي تحت', 'ركبتك على خط أصابعك', 'ابدأ بارتفاع منخفض'] },
+  legpress:{ ar: 'جهاز الرجل (ليق برس)', en: 'Leg Press', q: 'leg press proper form', cues: ['مدى حركة متوسط: لا تنزل لدرجة إن الحوض يرتفع عن الكرسي', 'لا تقفل الركبة فوق'] },
+  chest:   { ar: 'جهاز الصدر', en: 'Chest Press Machine', q: 'chest press machine form', cues: ['اضبط الكرسي بحيث تكون المقابض بمستوى منتصف الصدر', 'ادفع وارجع ببطء'] },
+  declpush:{ ar: 'ضغط بأرجل مرفوعة', en: 'Decline Push-ups', q: 'decline push up form', cues: ['رجولك على البنش، وجسمك مستقيم', 'انزل لين يقرب صدرك من الأرض'] },
+  deadbug: { ar: 'Dead Bug', en: 'Dead Bug', q: 'dead bug exercise form', cues: ['أسفل ظهرك ملاصق للأرض طول الوقت', 'مدّ يد ورجل عكسها ببطء، وارجع وبدّل'] },
+};
+
+const PLAN = {
+  warm: [
+    { id: 'walk', sets: 1, reps: '١٠ دقائق', rest: null, noTrack: true },
+    { id: 'abd', sets: 2, reps: '١٥ لكل رجل', rest: 30 },
+    { id: 'slr', sets: 2, reps: '١٢ لكل رجل', rest: 30 },
+  ],
+  A: [
+    { id: 'boxsq', alt: 'gobsq', sets: 3, reps: '6-8', rest: 150 },
+    { id: 'bench', alt: 'dbbench', sets: 3, reps: '5-8', rest: 150 },
+    { id: 'pullup', alt: 'latpd', sets: 3, reps: 'أقصى عدد (اترك ١-٢)', rest: 120 },
+    { id: 'rdl', sets: 3, reps: '8-10', rest: 90 },
+    { id: 'pushup', sets: 2, reps: 'أقصى عدد ناقص ٢', rest: 90 },
+    { id: 'plank', sets: 3, reps: '30-45 ث', rest: 60 },
+  ],
+  B: [
+    { id: 'deadlift', alt: 'rdl', sets: 3, reps: '5', rest: 180 },
+    { id: 'ohp', sets: 3, reps: '8-10', rest: 120 },
+    { id: 'row', alt: 'latpd', sets: 3, reps: '10 لكل يد', rest: 90 },
+    { id: 'stepup', alt: 'legpress', sets: 3, reps: '8 لكل رجل', rest: 90 },
+    { id: 'chest', alt: 'declpush', sets: 3, reps: '8-12', rest: 90 },
+    { id: 'deadbug', sets: 3, reps: '10 لكل جهة', rest: 60 },
+  ],
+  prog: [{ id: 'negpull', sets: 3, reps: '4-6 (نزول ٥ ثواني)', rest: 120, noTrack: true }],
+};
+
+const TABS = [['week', 'الأسبوع'], ['warm', 'الإحماء'], ['A', 'تمرين A'], ['B', 'تمرين B'], ['prog', 'التدرّج'], ['knee', 'الركبة'], ['tips', 'نصائح']];
+
+const store = {
+  get: (k, d) => { try { const v = localStorage.getItem('gym:' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set: (k, v) => { try { localStorage.setItem('gym:' + k, JSON.stringify(v)); } catch {} },
+};
+const restTxt = (s) => ({ 30: '30 ث', 60: 'دقيقة', 90: 'دقيقة ونص', 120: 'دقيقتين', 150: 'دقيقتين ونص', 180: '3 دقائق' }[s] || s + ' ث');
+const toAr = (s) => String(s).replace(/(\d+)-(\d+)/g, '$1 إلى $2').replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+
+function card(w, item, idx) {
+  const useAlt = item.alt && store.get(`alt:${w}:${idx}`, false);
+  const id = useAlt ? item.alt : item.id;
+  const e = EXS[id];
+  const el = document.createElement('article');
+  el.className = 'ex';
+  el.innerHTML = `
+    <div class="stage">
+      <svg viewBox="0 0 240 155" data-ex="${id}" aria-label="رسم متحرك: ${e.ar}"><g></g></svg>
+      <span class="num">${toAr(idx + 1)}</span>
+      <div class="ctrl">
+        <button data-act="pause" title="إيقاف/تشغيل">⏸</button>
+        <button data-act="slow" title="حركة بطيئة">🐢 بطيء</button>
+      </div>
+    </div>
+    <div class="body">
+      <h3>${e.ar}</h3>
+      <div class="en">${e.en}</div>
+      <div class="chips">
+        <span class="chip">الجولات <b>${toAr(item.sets)}</b></span>
+        <span class="chip">التكرار <b>${toAr(item.reps)}</b></span>
+        ${item.rest ? `<span class="chip">الراحة <b>${toAr(restTxt(item.rest))}</b></span>` : ''}
+      </div>
+      <ul>${e.cues.map((c) => `<li>${c}</li>`).join('')}</ul>
+      <div class="row">
+        <a class="yt" target="_blank" rel="noopener" href="${yt(e.q)}">▶ شاهد الشرح على يوتيوب</a>
+        ${item.alt ? `<button class="altbtn ${useAlt ? 'on' : ''}" data-act="alt">⇄ ${useAlt ? 'رجوع للأساسي: ' + EXS[item.id].ar : 'البديل: ' + EXS[item.alt].ar}</button>` : ''}
+      </div>
+      ${item.noTrack ? '' : `<div class="tracker">
+        ${Array.from({ length: item.sets }, (_, i) => `<button class="set ${store.get(`set:${w}:${idx}:${i}`, false) ? 'done' : ''}" data-set="${i}">${toAr(i + 1)}</button>`).join('')}
+        ${['plank', 'pushup', 'pullup', 'deadbug', 'declpush', 'negpull'].includes(id) || w === 'warm' ? '' : `<label class="wt">الوزن (كغ)<input type="number" inputmode="decimal" step="0.5" min="0" data-wt="${id}" value="${store.get('wt:' + id, '')}"></label>`}
+      </div>`}
+    </div>`;
+
+  const svg = el.querySelector('svg');
+  Anim.mount(svg);
+  el.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    if (b.dataset.act === 'pause') { const p = svg.dataset.paused === '1'; svg.dataset.paused = p ? '0' : '1'; b.textContent = p ? '⏸' : '▶'; }
+    else if (b.dataset.act === 'slow') { const s = svg.dataset.speed === '0.4'; svg.dataset.speed = s ? '1' : '0.4'; b.classList.toggle('on', !s); }
+    else if (b.dataset.act === 'alt') { store.set(`alt:${w}:${idx}`, !useAlt); el.replaceWith(card(w, item, idx)); }
+    else if (b.dataset.set !== undefined) {
+      const k = `set:${w}:${idx}:${b.dataset.set}`;
+      const v = !store.get(k, false);
+      store.set(k, v);
+      b.classList.toggle('done', v);
+      if (v && item.rest) startTimer(item.rest);
+      updateProg(w);
+    }
+  });
+  const inp = el.querySelector('input[data-wt]');
+  if (inp) inp.addEventListener('change', () => store.set('wt:' + inp.dataset.wt, inp.value));
+  return el;
+}
+
+function renderList(w) {
+  const box = document.getElementById('list-' + w);
+  box.innerHTML = '';
+  PLAN[w].forEach((it, i) => box.appendChild(card(w, it, i)));
+  updateProg(w);
+}
+function updateProg(w) {
+  const bar = document.getElementById('prog-' + w);
+  if (!bar) return;
+  let tot = 0, done = 0;
+  PLAN[w].forEach((it, i) => { if (it.noTrack) return; for (let s = 0; s < it.sets; s++) { tot++; if (store.get(`set:${w}:${i}:${s}`, false)) done++; } });
+  bar.style.width = (tot ? (100 * done) / tot : 0) + '%';
+}
+
+let tmr = null;
+const timerEl = document.getElementById('timer');
+function startTimer(sec) {
+  clearInterval(tmr);
+  let left = sec;
+  const show = () => { timerEl.textContent = `⏱ راحة ${toAr(Math.floor(left / 60))}:${toAr(String(left % 60).padStart(2, '0'))}`; };
+  timerEl.classList.add('show');
+  show();
+  tmr = setInterval(() => {
+    left--;
+    if (left <= 0) {
+      clearInterval(tmr);
+      timerEl.textContent = '💪 يلا الجولة الجاية!';
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+      setTimeout(() => timerEl.classList.remove('show'), 4000);
+    } else show();
+  }, 1000);
+}
+timerEl.addEventListener('click', () => { clearInterval(tmr); timerEl.classList.remove('show'); });
+
+function go(id) {
+  document.querySelectorAll('section').forEach((s) => s.classList.toggle('on', s.id === id));
+  document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === id));
+  store.set('tab', id);
+  if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+  window.scrollTo(0, 0);
+}
+
+const tabs = document.getElementById('tabs');
+TABS.forEach(([id, label]) => {
+  const b = document.createElement('button');
+  b.textContent = label; b.dataset.tab = id;
+  b.onclick = () => go(id);
+  tabs.appendChild(b);
+});
+document.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => go(b.dataset.go)));
+document.querySelectorAll('[data-reset]').forEach((b) => (b.onclick = () => {
+  const w = b.dataset.reset;
+  if (!confirm('تمسح علامات الجولات لهذا التمرين؟ (الأوزان المسجلة تبقى)')) return;
+  PLAN[w].forEach((it, i) => { for (let s = 0; s < it.sets; s++) store.set(`set:${w}:${i}:${s}`, false); });
+  renderList(w);
+}));
+
+['warm', 'A', 'B', 'prog'].forEach(renderList);
+const first = location.hash.slice(1);
+go(TABS.some((t) => t[0] === first) ? first : store.get('tab', 'week'));
+</script>
+</body>
+</html>
