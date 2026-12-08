@@ -548,5 +548,9 @@
   }
   requestAnimationFrame(loop);
 
-  window.Anim = { EX, render, mount };
+  function unmount(svg) {
+    if (io) io.unobserve(svg);
+    live.delete(svg);
+  }
+  window.Anim = { EX, render, mount, unmount };
 })();
