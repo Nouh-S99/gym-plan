@@ -249,6 +249,37 @@
     EX.deadlift = { fg: (J) => plate(J.arms[0].hand, 13), k: [[bottom, 1300, 500], [top, 1100, 500]] };
   }
 
+  // ديدلفت بالدنابل
+  {
+    const bottom = { hip: [96, 128], t: 128, hd: -10, legs: [[122, FL], [118, FL]], arms: [[124, 138], [122, 138]], eb: [1, 1] };
+    const top = P(bottom, { hip: [121, 98], t: 180, hd: 0, arms: [[122, 93], [120, 93]] });
+    EX.ddl = { fg: (J) => db(J.arms[0].hand), k: [[bottom, 1300, 500], [top, 1100, 500]] };
+  }
+
+  // جهاز ثني الرجل (Leg Curl) منبطح
+  {
+    const b = { hip: [100, 111], t: 90, hd: 0, arms: [[168, 122], [166, 122]], eb: [-1, -1] };
+    const ext = P(b, { legs: [{ a: [-92, -90] }, { a: [-92, -90] }], fa: [0, 0] });
+    const cur = P(b, { legs: [{ a: [-92, -172] }, { a: [-92, -172] }], fa: [-82, -82] });
+    EX.legcurl = {
+      bg: () => bench(50, 172, 119),
+      fg: (J) => line([76, 119], J.legs[0].ankle, C.eq, 4) + circ(add(J.legs[0].ankle, [0, 4]), 5, C.acc),
+      k: [[ext, 1300, 300], [cur, 900, 300]],
+    };
+  }
+
+  // ثني الرجل بالمنشفة على الأرض
+  {
+    const b = { arms: [[122, 146], [120, 146]], eb: [-1, -1], kb: [-1, -1], fa: [180, 180] };
+    const ext = P(b, { hip: [134, 131], t: -74, legs: [[180, 144], [178, 144]] });
+    const cur = P(b, { hip: [132, 126], t: -69, legs: [[158, 144], [156, 144]] });
+    EX.slidecurl = {
+      bg: () => `<rect x="40" y="145" width="180" height="4" rx="2" fill="${C.eq2}"/>`,
+      fg: (J) => `<rect x="${f(J.legs[0].ankle[0] - 8)}" y="145" width="18" height="3" rx="1" fill="${C.acc}"/>`,
+      k: [[ext, 1300, 300], [cur, 1000, 300]],
+    };
+  }
+
   // ضغط أكتاف بالدنابل جالس
   {
     const b = { hip: [104, 117], t: 180, legs: [[138, FL], [134, FL]] };
