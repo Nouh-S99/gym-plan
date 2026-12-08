@@ -180,8 +180,9 @@
     <div class="box">
       <ul>
         <li><b>مقياس الألم من ٠ إلى ١٠:</b> إذا الألم ٣ أو أقل أثناء التمرين، وراح خلال ٢٤ ساعة، فهذا مقبول. أكثر من كذا خفّف الوزن أو قصّر مدى الحركة.</li>
-        <li>السكوات للبنش يتحكم في العمق. ابدأ ببنش عالي، ومع الوقت انزل أعمق إذا ما فيه ألم.</li>
-        <li>ابتعد حالياً عن: القفز، السكوات العميق الثقيل، وجهاز مد الرجل (Leg Extension) بوزن ثقيل.</li>
+        <li>جهاز الرجل (ليق برس): مدى حركة متوسط في البداية، ومع الوقت انزل أعمق إذا ما فيه ألم. لا تقفل الركبة فوق.</li>
+        <li>جهاز مد الرجل: وزن خفيف، ومن ٩٠ درجة لين ٤٥ درجة بس. هذا المدى ألطف على الصابونة والرباط.</li>
+        <li>ابتعد حالياً عن: القفز، السكوات العميق الثقيل، ومد الرجل الكامل بوزن ثقيل.</li>
         <li>لما تسوق مسافة طويلة: وقّف كل ساعة ومدّ رجولك، وخل كرسي السيارة بحيث ما تكون ركبتك مثنية كثير.</li>
         <li>في الصعود على البنش: ابدأ بارتفاع منخفض، وخل ركبتك على خط أصابع رجلك.</li>
       </ul>
@@ -194,7 +195,7 @@
     <div class="box">
       <ul>
         <li><b>الخطة البديلة:</b> إذا يومك زحمة لا تلغي التمرين. سوِّ أول ٣ تمارين فقط (٣٠ دقيقة). تمرين ناقص أحسن من ولا شيء.</li>
-        <li><b>الجيم مزدحم؟</b> كل تمرين بالبار له بديل بالدنابل أو الأجهزة. اضغط زر «البديل».</li>
+        <li><b>الجيم مزدحم أو الجهاز مشغول؟</b> كل تمرين له بديل. اضغط زر «البديل».</li>
         <li><b>سجّل أوزانك</b> في خانة الوزن تحت كل تمرين، وراجع تقدّمك كل أسبوع.</li>
         <li><b>الأكل:</b> حاول توصل تقريباً لـ ١١٠ إلى ١٢٠ غرام بروتين يومياً، وخل أكلك أكثر من حرقك بشوي.</li>
         <li><b>النوم:</b> ٧ ساعات أو أكثر، لأن القوة تُبنى وأنت نايم.</li>
@@ -237,6 +238,10 @@ const EXS = {
   hkr:     { ar: 'رفع الركب معلّق على العقلة', en: 'Hanging Knee Raise', q: 'hanging knee raise proper form', cues: ['تعلّق على العقلة ويدينك مفرودة', 'ارفع ركبك لين مستوى الحوض أو أعلى، بدون ما تتمرجح', 'انزل ببطء', 'لما تصير سهلة: ارفع رجولك وهي مفرودة'] },
   benchtuck:{ ar: 'ضم الركب جالس على البنش', en: 'Seated Bench Knee Tuck', q: 'seated knee tuck bench abs', cues: ['اجلس على طرف البنش، وامسكه بيدينك ورا ظهرك', 'ميّل جسمك لورا شوي، ومدّ رجولك قدامك', 'اسحب ركبك لصدرك وارجع ببطء، ورجولك ما تلمس الأرض'] },
   dbcurl:  { ar: 'ثني الرجل بالدنبل على البنش', en: 'Dumbbell Leg Curl (Prone)', q: 'dumbbell leg curl lying bench', cues: ['انبطح على البنش وركبك عند طرفه', 'امسك دنبل خفيف بين قدميك (خلّ أحد يساعدك تحطه أول مرة)', 'اثنِ رجولك وارجع ببطء'] },
+  abdm:    { ar: 'جهاز فتح الرجلين', en: 'Hip Abduction Machine', q: 'hip abduction machine proper form', cues: ['اجلس وظهرك ملاصق للمسند، والوسادات على جنب ركبك من برا', 'افتح رجولك للجنب ببطء، وثبّت ثانية', 'ارجع ببطء بدون ما تخلي الأوزان تصطدم', 'يقوّي عضلات جانب الحوض، وضعفها من أشهر أسباب ألم الصابونة'] },
+  legext:  { ar: 'جهاز مد الرجل (مدى محدود)', en: 'Leg Extension (90°→45°)', q: 'leg extension machine limited range knee', cues: ['وزن خفيف فقط. الهدف تقوية عضلة الفخذ مو رفع ثقيل', 'ابدأ والركبة مثنية ٩٠ درجة، ومدّها لين نص الطريق تقريباً (٤٥ درجة)، لا تفردها كاملة', 'ارجع ببطء في ٢-٣ ثواني', 'إذا حسيت ألم في الصابونة: خفّف الوزن أو بدّل للبديل'] },
+  seatrow: { ar: 'جهاز السحب جالس', en: 'Seated Row Machine', q: 'seated row machine proper form', cues: ['صدرك على الوسادة وظهرك مستقيم', 'اسحب المقابض لعندك وضم لوحي الكتف لورا', 'ارجع ببطء لين تنفرد يدك'] },
+  shpress: { ar: 'جهاز ضغط الأكتاف', en: 'Shoulder Press Machine', q: 'shoulder press machine proper form', cues: ['اضبط الكرسي بحيث المقابض بمستوى كتفك', 'ادفع لفوق ولا تقفل الأكواع بقوة', 'ظهرك ملاصق للمسند، وانزل ببطء'] },
   pushup:  { ar: 'ضغط', en: 'Push-ups', q: 'push up proper form', cues: ['جسمك خط مستقيم من الراس للكعب', 'الصدر يقرب من الأرض، والأكواع للخلف مو للجنب'] },
   plank:   { ar: 'بلانك', en: 'Plank', q: 'plank proper form', cues: ['اعصر البطن والمؤخرة', 'لا تخلي الحوض ينزل أو يرتفع'] },
   deadlift:{ ar: 'ديدلفت بالبار', en: 'Barbell Deadlift', q: 'conventional deadlift proper form', cues: ['البار ملاصق لساقك وفوق منتصف القدم', 'ظهرك مستقيم وصدرك مرفوع', 'ادفع الأرض برجولك، والبار يمشي قريب من جسمك'] },
@@ -252,24 +257,23 @@ const EXS = {
 const PLAN = {
   warm: [
     { id: 'walk', sets: 1, reps: '١٠ دقائق', rest: null, noTrack: true },
-    { id: 'standabd', sets: 2, reps: '١٥ لكل رجل', rest: 30 },
+    { id: 'abdm', alt: 'standabd', sets: 2, reps: '15', rest: 30 },
     { id: 'seatslr', sets: 2, reps: '١٢ لكل رجل', rest: 30 },
   ],
   A: [
-    { id: 'boxsq', alt: 'gobsq', sets: 3, reps: '6-8', rest: 150 },
-    { id: 'bench', alt: 'dbbench', sets: 3, reps: '5-8', rest: 150 },
-    { id: 'pullup', alt: 'latpd', sets: 3, reps: 'أقصى عدد (اترك ١-٢)', rest: 120 },
+    { id: 'legpress', alt: 'gobsq', sets: 3, reps: '8-10', rest: 150 },
+    { id: 'chest', alt: 'dbbench', sets: 3, reps: '8-10', rest: 120 },
+    { id: 'latpd', alt: 'pullup', sets: 3, reps: '8-10', rest: 120 },
     { id: 'legcurl', alt: 'dbcurl', sets: 3, reps: '10-12', rest: 90 },
-    { id: 'latraise', sets: 3, reps: '12-15', rest: 60 },
     { id: 'hkr', sets: 3, reps: '8-12', rest: 60 },
   ],
   B: [
     { id: 'deadlift', alt: 'ddl', sets: 3, reps: '5', rest: 180 },
-    { id: 'ohp', sets: 3, reps: '8-10', rest: 120 },
-    { id: 'row', alt: 'latpd', sets: 3, reps: '10 لكل يد', rest: 90 },
-    { id: 'stepup', alt: 'legpress', sets: 3, reps: '8 لكل رجل', rest: 90 },
-    { id: 'chest', alt: 'dbbench', sets: 3, reps: '8-12', rest: 90 },
-    { id: 'benchtuck', sets: 3, reps: '10-15', rest: 60 },
+    { id: 'shpress', alt: 'ohp', sets: 3, reps: '8-10', rest: 120 },
+    { id: 'seatrow', alt: 'row', sets: 3, reps: '10-12', rest: 90 },
+    { id: 'legext', alt: 'stepup', sets: 3, reps: '12-15', rest: 90 },
+    { id: 'pullup', alt: 'latpd', sets: 3, reps: 'أقصى عدد (اترك ١-٢)', rest: 120 },
+    { id: 'benchtuck', alt: 'hkr', sets: 3, reps: '10-15', rest: 60 },
   ],
   prog: [{ id: 'negpull', sets: 3, reps: '4-6 (نزول ٥ ثواني)', rest: 120, noTrack: true }],
 };
@@ -344,7 +348,7 @@ function renderLog() {
 }
 
 function card(w, item, idx) {
-  const useAlt = item.alt && store.get(`alt:${w}:${idx}`, false);
+  const useAlt = item.alt && store.get(`alt:${w}:${idx}:${item.id}`, false);
   const id = useAlt ? item.alt : item.id;
   const e = EXS[id];
   const el = document.createElement('article');
@@ -381,7 +385,7 @@ function card(w, item, idx) {
     if (!b) return;
     if (b.dataset.act === 'pause') { const p = svg.dataset.paused === '1'; svg.dataset.paused = p ? '0' : '1'; b.textContent = p ? '⏸' : '▶'; }
     else if (b.dataset.act === 'slow') { const s = svg.dataset.speed === '0.4'; svg.dataset.speed = s ? '1' : '0.4'; b.classList.toggle('on', !s); }
-    else if (b.dataset.act === 'alt') { store.set(`alt:${w}:${idx}`, !useAlt); el.replaceWith(card(w, item, idx)); }
+    else if (b.dataset.act === 'alt') { store.set(`alt:${w}:${idx}:${item.id}`, !useAlt); el.replaceWith(card(w, item, idx)); }
     else if (b.dataset.set !== undefined) {
       const i = +b.dataset.set;
       const row = b.closest('.srow');

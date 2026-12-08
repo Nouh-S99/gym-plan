@@ -33,7 +33,8 @@
     J.legs = [0, 1].map((i) => {
       const s = p.legs[i];
       const kb = (p.kb || [-1, -1])[i];
-      const r = Array.isArray(s) ? ik(p.hip, s, L.thigh, L.shin, kb) : fk(p.hip, s.a[0], s.a[1], L.thigh, L.shin);
+      const ls = p.ls || [1, 1];
+      const r = Array.isArray(s) ? ik(p.hip, s, L.thigh * ls[0], L.shin * ls[1], kb) : fk(p.hip, s.a[0], s.a[1], L.thigh * ls[0], L.shin * ls[1]);
       const fa = (p.fa || [90, 90])[i];
       return { knee: r[0], ankle: r[1], toe: fa == null ? null : add(r[1], dir(fa), L.foot) };
     });
@@ -425,6 +426,59 @@
       bg: () => bench(62, 172, 119),
       fg: (J) => db(J.legs[0].ankle),
       k: [[ext, 1300, 300], [cur, 900, 300]],
+    };
+  }
+
+  // جهاز فتح الرجلين (منظر أمامي)
+  {
+    const b = { hip: [120, 112], t: 180, ls: [0.65, 1], fa: [null, null], arms: [[100, 116], [140, 116]], eb: [1, -1] };
+    const cl = P(b, { legs: [{ a: [22, 0] }, { a: [-22, 0] }] });
+    const op = P(b, { legs: [{ a: [75, 0] }, { a: [-75, 0] }] });
+    EX.abdm = {
+      bg: () => `<rect x="105" y="58" width="30" height="56" rx="4" fill="${C.eq2}"/><rect x="96" y="112" width="48" height="7" rx="2" fill="${C.eq}"/>` + line([120, 119], [120, 148], C.eq2, 5),
+      fg: (J) => {
+        const k0 = J.legs[0].knee, k1 = J.legs[1].knee;
+        return `<rect x="${f(k0[0] + 3)}" y="${f(k0[1] - 2)}" width="5" height="16" rx="2" fill="${C.acc}"/><rect x="${f(k1[0] - 8)}" y="${f(k1[1] - 2)}" width="5" height="16" rx="2" fill="${C.acc}"/>`;
+      },
+      k: [[cl, 1300, 300], [op, 900, 400]],
+    };
+  }
+
+  // جهاز مد الرجل بمدى محدود (٩٠ إلى ٤٥ درجة)
+  {
+    const b = { hip: [104, 108], t: 180, arms: [[104, 114], [102, 114]], eb: [1, 1] };
+    const d = P(b, { legs: [{ a: [90, 0] }, { a: [92, 2] }], fa: [90, 92] });
+    const u = P(b, { legs: [{ a: [90, 45] }, { a: [92, 47] }], fa: [135, 137] });
+    EX.legext = {
+      bg: () => `<rect x="80" y="112" width="52" height="7" rx="2" fill="${C.eq}"/>` + line([86, 112], [86, 58], C.eq, 5) + line([106, 119], [106, 148], C.eq2, 5) + circ([129, 109], 3, C.eq2),
+      fg: (J) => line([129, 109], J.legs[0].ankle, C.eq, 3) + circ(add(J.legs[0].ankle, [3, 2]), 5, C.acc),
+      k: [[d, 1300, 300], [u, 900, 400]],
+    };
+  }
+
+  // جهاز السحب جالس (Seated Row)
+  {
+    const b = { hip: [104, 112], t: 180, legs: [[136, 127], [134, 127]], fa: [70, 70], eb: [1, 1] };
+    const s0 = P(b, { arms: [[139, 80], [137, 80]], t: 172 });
+    const s1 = P(b, { arms: [[116, 82], [114, 82]], t: 182 });
+    EX.seatrow = {
+      bg: () => `<rect x="88" y="116" width="34" height="7" rx="2" fill="${C.eq}"/>` + line([105, 123], [105, 148], C.eq2, 5) +
+        `<rect x="124" y="70" width="6" height="34" rx="2" fill="${C.eq}"/>` + line([127, 104], [127, 148], C.eq2, 4) +
+        line([128, 131], [150, 120], C.eq, 5) + line([178, 30], [178, 148], C.eq2, 5),
+      fg: (J) => { const h = J.arms[0].hand; return line(h, [178, 70], C.eq, 3) + line(add(h, [0, -6]), add(h, [0, 6]), C.acc, 4); },
+      k: [[s0, 1300, 300], [s1, 900, 300]],
+    };
+  }
+
+  // جهاز ضغط الأكتاف
+  {
+    const b = { hip: [104, 117], t: 180, legs: [[138, FL], [134, FL]] };
+    const down = P(b, { arms: [{ a: [40, 172] }, { a: [38, 172] }], as: [0.4, 1] });
+    const up = P(b, { arms: [{ a: [172, 180] }, { a: [172, 180] }], as: [1, 1] });
+    EX.shpress = {
+      bg: () => bench(90, 128, 121) + line([93, 121], [93, 56], C.eq, 5) + line([70, 148], [70, 30], C.eq2, 5),
+      fg: (J) => { const h = J.arms[0].hand; return line([70, 34], add(h, [0, 4]), C.eq, 3) + line(add(h, [-1, -5]), add(h, [1, 6]), C.acc, 4); },
+      k: [[down, 1400, 300], [up, 1000, 300]],
     };
   }
 
