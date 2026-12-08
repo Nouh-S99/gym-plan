@@ -159,11 +159,7 @@
     <div class="box">
       <h3>🤸 تطوّر الكالستنكس</h3>
       <p><b>العقلة:</b> إذا ما تقدر تسوي ٥، ابدأ بالعقلة السلبية (تطلع بقفزة وتنزل في ٥ ثواني). ولما توصل ٣ × ١٠، أضف وزن بدنبل بين رجليك.</p>
-      <p><b>رفع الركب معلّق:</b> ركب لين الحوض، بعدها ركب لين الصدر، بعدها رجول مفرودة لين مستوى الحوض، وبعدها Toes to Bar.</p>
-      <div class="linklist">
-        <a class="yt" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=hanging+leg+raise+progression">▶ Hanging Leg Raise</a>
-        <a class="yt" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=toes+to+bar+tutorial">▶ Toes to Bar</a>
-      </div>
+      <p><b>تمارين البطن:</b> في جهاز البطن والكابل، لما توصل أعلى رقم تكرار بسهولة، زِد الوزن درجة وحدة.</p>
     </div>
     <div id="list-prog"></div>
   </section>
@@ -242,6 +238,9 @@ const EXS = {
   legext:  { ar: 'جهاز مد الرجل (مدى محدود)', en: 'Leg Extension (90°→45°)', q: 'leg extension machine limited range knee', cues: ['وزن خفيف فقط. الهدف تقوية عضلة الفخذ مو رفع ثقيل', 'ابدأ والركبة مثنية ٩٠ درجة، ومدّها لين نص الطريق تقريباً (٤٥ درجة)، لا تفردها كاملة', 'ارجع ببطء في ٢-٣ ثواني', 'إذا حسيت ألم في الصابونة: خفّف الوزن أو بدّل للبديل'] },
   seatrow: { ar: 'جهاز السحب جالس', en: 'Seated Row Machine', q: 'seated row machine proper form', cues: ['صدرك على الوسادة وظهرك مستقيم', 'اسحب المقابض لعندك وضم لوحي الكتف لورا', 'ارجع ببطء لين تنفرد يدك'] },
   shpress: { ar: 'جهاز ضغط الأكتاف', en: 'Shoulder Press Machine', q: 'shoulder press machine proper form', cues: ['اضبط الكرسي بحيث المقابض بمستوى كتفك', 'ادفع لفوق ولا تقفل الأكواع بقوة', 'ظهرك ملاصق للمسند، وانزل ببطء'] },
+  abmach:  { ar: 'جهاز البطن', en: 'Ab Crunch Machine', q: 'ab crunch machine proper form', cues: ['اضبط الكرسي، وامسك المقابض أو خل الوسادة على صدرك', 'انحنِ لقدام بعضلات البطن مو بيدينك، وطلّع النفس وأنت نازل', 'ارجع ببطء بدون ما تخلي الأوزان تصطدم', 'لما توصل ١٥ تكرار بسهولة، زِد الوزن'] },
+  pallof:  { ar: 'Pallof Press بالكابل', en: 'Cable Pallof Press', q: 'pallof press cable proper form', cues: ['وقف جنب جهاز الكابل، والبكرة بمستوى صدرك', 'امسك المقبض بيدينك عند صدرك، وادفعه لقدام لين تنفرد يدينك', 'الكابل بيحاول يلفّك: لا تخلّيه. شدّ بطنك وخل جسمك ثابت', 'ثبّت ثانيتين وارجع. كمّل التكرارات وبعدين بدّل الجهة'] },
+  suitcase:{ ar: 'ثبات بدنبل في يد وحدة', en: 'Suitcase Hold', q: 'suitcase hold core exercise', cues: ['امسك دنبل ثقيل في يد وحدة ووقف مستقيم', 'لا تميل للجهة اللي فيها الدنبل. شدّ بطنك وكتفك لتحت', 'ثبّت ٣٠-٤٥ ثانية وبعدين بدّل اليد'] },
   pushup:  { ar: 'ضغط', en: 'Push-ups', q: 'push up proper form', cues: ['جسمك خط مستقيم من الراس للكعب', 'الصدر يقرب من الأرض، والأكواع للخلف مو للجنب'] },
   plank:   { ar: 'بلانك', en: 'Plank', q: 'plank proper form', cues: ['اعصر البطن والمؤخرة', 'لا تخلي الحوض ينزل أو يرتفع'] },
   deadlift:{ ar: 'ديدلفت بالبار', en: 'Barbell Deadlift', q: 'conventional deadlift proper form', cues: ['البار ملاصق لساقك وفوق منتصف القدم', 'ظهرك مستقيم وصدرك مرفوع', 'ادفع الأرض برجولك، والبار يمشي قريب من جسمك'] },
@@ -265,7 +264,7 @@ const PLAN = {
     { id: 'chest', alt: 'dbbench', sets: 3, reps: '8-10', rest: 120 },
     { id: 'latpd', alt: 'pullup', sets: 3, reps: '8-10', rest: 120 },
     { id: 'legcurl', alt: 'dbcurl', sets: 3, reps: '10-12', rest: 90 },
-    { id: 'hkr', sets: 3, reps: '8-12', rest: 60 },
+    { id: 'abmach', alt: 'suitcase', sets: 3, reps: '12-15', rest: 60 },
   ],
   B: [
     { id: 'deadlift', alt: 'ddl', sets: 3, reps: '5', rest: 180 },
@@ -273,7 +272,7 @@ const PLAN = {
     { id: 'seatrow', alt: 'row', sets: 3, reps: '10-12', rest: 90 },
     { id: 'legext', alt: 'stepup', sets: 3, reps: '12-15', rest: 90 },
     { id: 'pullup', alt: 'latpd', sets: 3, reps: 'أقصى عدد (اترك ١-٢)', rest: 120 },
-    { id: 'benchtuck', alt: 'hkr', sets: 3, reps: '10-15', rest: 60 },
+    { id: 'pallof', alt: 'suitcase', sets: 3, reps: '10 لكل جهة', rest: 60 },
   ],
   prog: [{ id: 'negpull', sets: 3, reps: '4-6 (نزول ٥ ثواني)', rest: 120, noTrack: true }],
 };
@@ -313,7 +312,7 @@ const fmtDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('ar', { week
 const fmtSet = (x, id) => {
   if (!x) return '';
   const r = x.reps || '?';
-  const u = id === 'plank' ? 'ث' : '';
+  const u = ['plank', 'suitcase'].includes(id) ? 'ث' : '';
   return x.kg && +x.kg ? `${x.kg}kg × ${r}${u}` : `${r}${u}`;
 };
 
@@ -331,7 +330,7 @@ function trackerHTML(w, idx, item, id) {
     </div>`;
   }).join('');
   return `<div class="tracker">
-    <div class="thead ${nokg ? 'nokg' : ''}"><span>الجولة</span>${nokg ? '' : `<span>${BW.includes(id) ? 'وزن إضافي (كغ)' : 'الوزن (كغ)'}</span>`}<span>${id === 'plank' ? 'الثواني' : 'التكرار'}</span><span></span></div>
+    <div class="thead ${nokg ? 'nokg' : ''}"><span>الجولة</span>${nokg ? '' : `<span>${BW.includes(id) ? 'وزن إضافي (كغ)' : 'الوزن (كغ)'}</span>`}<span>${['plank', 'suitcase'].includes(id) ? 'الثواني' : 'التكرار'}</span><span></span></div>
     ${rows}
     ${last ? `<div class="last">آخر مرة (${fmtDate(last.date)}): <bdi dir="ltr"><b>${last.sets.filter(Boolean).map((x) => fmtSet(x, id)).join(' · ')}</b></bdi></div>` : ''}
   </div>`;

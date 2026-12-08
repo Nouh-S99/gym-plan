@@ -482,6 +482,45 @@
     };
   }
 
+  // جهاز البطن (Ab Crunch Machine)
+  {
+    const b = { hip: [104, 117], legs: [[136, FL], [132, FL]], arms: [{ a: [35, 160] }, { a: [33, 160] }] };
+    const up = P(b, { t: 182, hd: 0 });
+    const dn = P(b, { t: 138, hd: -15 });
+    EX.abmach = {
+      bg: () => bench(88, 126, 121) + line([90, 121], [90, 70], C.eq, 5) + `<rect x="128" y="132" width="16" height="6" rx="3" fill="${C.eq}"/>`,
+      fg: (J) => circ(J.arms[0].hand, 4.5, C.acc),
+      k: [[up, 1300, 300], [dn, 900, 400]],
+    };
+  }
+
+  // Pallof Press بالكابل
+  {
+    const b = { hip: [118, 97], t: 180, legs: [[128, FL], [110, FL]], kb: [-1, -1] };
+    const inn = P(b, { arms: [{ r: [10, 14] }, { r: [10, 14] }], eb: [1, 1] });
+    const out = P(b, { arms: [{ r: [36, 12] }, { r: [36, 12] }], eb: [1, 1] });
+    EX.pallof = {
+      bg: () => `<rect x="168" y="20" width="10" height="128" rx="2" fill="${C.eq2}" opacity=".6"/>`,
+      fg: (J) => { const h = J.arms[0].hand; return line(h, [170, 80], '#94a3b8', 1.5) + line(add(h, [0, -4]), add(h, [0, 4]), C.acc, 4) +
+        `<text x="120" y="22" text-anchor="middle" fill="#94a3b8" font-size="10">الكابل جاي من جنبك · لا تخلّيه يلفّك</text>`; },
+      k: [[inn, 900, 200], [out, 900, 1500]],
+    };
+  }
+
+  // ثبات بدنبل في يد وحدة (Suitcase Hold)
+  {
+    const p = { hip: [120, 97], t: 180, legs: [[122, FL], [118, FL]], arms: [{ a: [0, 0] }, { a: [-4, -4] }] };
+    EX.suitcase = {
+      fg: (J, ms) => {
+        const u = (ms % 4000) / 4000;
+        return `<rect x="${f(J.arms[0].hand[0] - 4)}" y="${f(J.arms[0].hand[1] - 2)}" width="8" height="18" rx="2" fill="${C.acc}"/>` +
+          `<rect x="70" y="6" width="100" height="6" rx="3" fill="${C.eq2}"/><rect x="70" y="6" width="${f(100 * u)}" height="6" rx="3" fill="${C.acc}"/>` +
+          `<text x="120" y="26" text-anchor="middle" fill="#94a3b8" font-size="11">ثبات ٣٠-٤٥ ثانية · جسمك مستقيم</text>`;
+      },
+      k: [[p, 1, 4000]],
+    };
+  }
+
   function render(id, ms) {
     const ex = EX[id];
     if (!ex) return '';
