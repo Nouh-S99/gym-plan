@@ -521,6 +521,76 @@
     };
   }
 
+  // جهاز ضم الرجلين (منظر أمامي)
+  {
+    const b = { hip: [120, 112], t: 180, ls: [0.65, 1], fa: [null, null], arms: [[100, 116], [140, 116]], eb: [1, -1] };
+    const op = P(b, { legs: [{ a: [80, 0] }, { a: [-80, 0] }] });
+    const cl = P(b, { legs: [{ a: [16, 0] }, { a: [-16, 0] }] });
+    EX.addm = {
+      bg: () => `<rect x="105" y="58" width="30" height="56" rx="4" fill="${C.eq2}"/><rect x="96" y="112" width="48" height="7" rx="2" fill="${C.eq}"/>` + line([120, 119], [120, 148], C.eq2, 5),
+      fg: (J) => {
+        const k0 = J.legs[0].knee, k1 = J.legs[1].knee;
+        return `<rect x="${f(k0[0] - 8)}" y="${f(k0[1] - 2)}" width="5" height="16" rx="2" fill="${C.acc}"/><rect x="${f(k1[0] + 3)}" y="${f(k1[1] - 2)}" width="5" height="16" rx="2" fill="${C.acc}"/>`;
+      },
+      k: [[op, 1300, 300], [cl, 900, 400]],
+    };
+  }
+
+  // رفع السمانة على جهاز الرجل
+  {
+    const hip = [104, 128];
+    const u = [0.675, -0.736], pp = [0.736, 0.675];
+    const an = add(hip, u, 47.5);
+    const b = { hip, t: 232, arms: [[96, 128], [94, 128]], eb: [1, 1], legs: [an, add(an, [-3, 0])] };
+    const dn = P(b, { fa: [250, 250] });
+    const up = P(b, { fa: [185, 185] });
+    EX.lpcalf = {
+      bg: EX.legpress.bg,
+      fg: (J) => {
+        const c = add(J.legs[0].toe, u, 2);
+        return line(add(c, pp, 10), add(c, pp, -20), C.eq, 5) + plate(add(add(c, u, 12), pp, 2), 10) +
+          `<text x="120" y="22" text-anchor="middle" fill="#94a3b8" font-size="10">رجولك ثابتة · الحركة من الكاحل بس</text>`;
+      },
+      k: [[dn, 1100, 300], [up, 800, 500]],
+    };
+  }
+
+  // رفع السمانة واقف على الجهاز
+  {
+    const b = { t: 180, arms: [{ a: [40, 172] }, { a: [38, 170] }], as: [0.9, 0.9] };
+    const dn = P(b, { hip: [120, 93], legs: [[122, 141], [120, 141]], fa: [105, 105] });
+    const up = P(b, { hip: [121, 85], legs: [[124, 133], [122, 133]], fa: [45, 45] });
+    EX.calf = {
+      bg: () => `<rect x="125" y="139" width="34" height="9" rx="2" fill="${C.eq}"/>` + line([170, 148], [170, 30], C.eq2, 5),
+      fg: (J) => { const s = J.sh; return line([170, s[1] - 4], [s[0] + 4, s[1] - 4], C.eq, 4) + `<rect x="${f(s[0] - 7)}" y="${f(s[1] - 9)}" width="16" height="6" rx="3" fill="${C.acc}"/>`; },
+      k: [[dn, 1100, 300], [up, 800, 500]],
+    };
+  }
+
+  // جهاز ظهر سفلي ٤٥ درجة
+  {
+    const b = { hip: [124, 94], legs: [[89, 130], [87, 130]], fa: [45, 45], kb: [1, 1], arms: [{ a: [40, 175] }, { a: [36, 172] }], as: [0.7, 0.7] };
+    const dn = P(b, { t: 25, hd: 10 });
+    const up = P(b, { t: 135, hd: 0 });
+    EX.backext = {
+      bg: () => line([84, 136], [128, 100], C.eq, 6) + line([128, 100], [128, 148], C.eq2, 5) + line([84, 136], [84, 148], C.eq2, 4) +
+        `<rect x="74" y="133" width="22" height="5" rx="2" fill="${C.eq}"/>` + circ([130, 96], 6, C.eq),
+      k: [[up, 1400, 400], [dn, 1300, 200]],
+    };
+  }
+
+  // دفع الترايسبس بالكابل
+  {
+    const b = { hip: [116, 97], legs: [[120, FL], [114, FL]], t: 174 };
+    const up = P(b, { arms: [{ a: [-8, 115] }, { a: [-10, 113] }] });
+    const dn = P(b, { arms: [{ a: [-6, -2] }, { a: [-8, -4] }] });
+    EX.pushdown = {
+      bg: () => line([160, 148], [160, 14], C.eq2, 5) + circ([156, 20], 4, C.eq),
+      fg: (J) => { const h = J.arms[0].hand; return line(h, [156, 20], '#94a3b8', 1.5) + line(add(h, [-3, 0]), add(h, [4, 0]), C.acc, 5); },
+      k: [[up, 900, 300], [dn, 1000, 400]],
+    };
+  }
+
   function render(id, ms) {
     const ex = EX[id];
     if (!ex) return '';

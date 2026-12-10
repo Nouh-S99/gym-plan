@@ -207,7 +207,7 @@
 
 <!-- ===== البرامج ===== -->
 <section class="screen wrap" id="s-routines">
-  <div class="top"><div><h1>البرامج</h1><div class="sub">٣ أيام بالأسبوع · بدّل بين A و B</div></div></div>
+  <div class="top"><div><h1>البرامج</h1><div class="sub">٣ أيام بالأسبوع · رجل ١ ← علوي ← رجل ٢</div></div></div>
   <div id="routines"></div>
 </section>
 
@@ -326,11 +326,13 @@ const S = {
 };
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const RNAME = { A: 'تمرين A', B: 'تمرين B' };
-const RCOL = { A: 'var(--acc)', B: 'var(--blue)' };
+const ORDER = ['L1', 'U', 'L2'];
+const RNAME = { L1: 'رجل ١ (أمامي)', U: 'الجزء العلوي', L2: 'رجل ٢ (خلفي)', A: 'تمرين A (قديم)', B: 'تمرين B (قديم)' };
+const RBADGE = { L1: '١', U: '٢', L2: '٣' };
+const RCOL = { L1: 'var(--acc)', U: 'var(--blue)', L2: '#a78bfa' };
 const NOKG = ['plank', 'deadbug', 'abd', 'slr', 'standabd', 'seatslr', 'hkr', 'benchtuck'];
 const SECS = ['plank', 'suitcase'];
-const BW = ['pushup', 'pullup', 'declpush', 'negpull'];
+const BW = ['pushup', 'pullup', 'declpush', 'negpull', 'backext'];
 
 let sessions = S.get('sessions', []);
 let active = S.get('active', null);
@@ -376,7 +378,8 @@ function lastSets(id) {
 }
 function nextRoutine() {
   const last = [...sessions].reverse().find((s) => s.routine);
-  return last && last.routine === 'A' ? 'B' : 'A';
+  const i = last ? ORDER.indexOf(last.routine) : -1;
+  return i < 0 ? 'L1' : ORDER[(i + 1) % ORDER.length];
 }
 
 /* ===================== التنقل ===================== */
@@ -438,9 +441,9 @@ function renderHome() {
 
 /* ===================== البرامج ===================== */
 function renderRoutines() {
-  $('#routines').innerHTML = ['A', 'B'].map((r) => `
+  $('#routines').innerHTML = ORDER.map((r) => `
     <div class="card routine">
-      <h3><span class="badge" style="background:${RCOL[r]}">${r}</span>${RNAME[r]}<span class="muted" style="font-size:.85rem;font-weight:500;margin-inline-start:auto">${PLAN[r].length} تمارين · ~٦٠ د</span></h3>
+      <h3><span class="badge" style="background:${RCOL[r]}">${RBADGE[r]}</span>${RNAME[r]}<span class="muted" style="font-size:.85rem;font-weight:500;margin-inline-start:auto">${PLAN[r].length} تمارين · ~٦٠ د</span></h3>
       <ul class="rlist">
         <li style="color:var(--muted);font-size:.88rem">🔥 الإحماء: ${PLAN.warm.map((w) => EXS[w.id].ar).join(' · ')}</li>
         ${PLAN[r].map((it) => `<li data-demo="${it.id}" style="cursor:pointer">${thumb(it.id)}<div><div>${EXS[it.id].ar}</div><div class="meta"><span class="num">${it.sets}</span> جولات × ${repsTxt(it.reps)}${it.alt ? ` · البديل: ${EXS[it.alt].ar}` : ''}</div></div></li>`).join('')}

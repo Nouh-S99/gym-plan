@@ -38,6 +38,11 @@ const EXS = {
   chest:   { ar: 'جهاز الصدر', en: 'Chest Press Machine', q: 'chest press machine form', cues: ['اضبط الكرسي بحيث تكون المقابض بمستوى منتصف الصدر', 'ادفع وارجع ببطء'] },
   declpush:{ ar: 'ضغط بأرجل مرفوعة', en: 'Decline Push-ups', q: 'decline push up form', cues: ['رجولك على البنش، وجسمك مستقيم', 'انزل لين يقرب صدرك من الأرض'] },
   deadbug: { ar: 'Dead Bug', en: 'Dead Bug', q: 'dead bug exercise form', cues: ['أسفل ظهرك ملاصق للأرض طول الوقت', 'مدّ يد ورجل عكسها ببطء، وارجع وبدّل'] },
+  addm:    { ar: 'جهاز ضم الرجلين', en: 'Hip Adduction Machine', q: 'hip adduction machine proper form', cues: ['اجلس وظهرك ملاصق للمسند، والوسادات على جنب ركبك من داخل', 'ضمّ رجولك لين تتقابل الوسادات، وثبّت ثانية', 'افتح ببطء لمدى مريح بدون ألم'] },
+  lpcalf:  { ar: 'رفع السمانة على جهاز الرجل', en: 'Leg Press Calf Raise', q: 'calf raise on leg press machine', cues: ['حط أطراف أصابعك بس على طرف المنصة', 'خلّ ركبك شبه مفرودة وثابتة طول الوقت', 'ادفع بأصابعك لأقصى مدى، وارجع ببطء لين تحس شدّ في السمانة', 'لا تفك قفل الأمان تحت المنصة'] },
+  calf:    { ar: 'رفع السمانة واقف على الجهاز', en: 'Standing Calf Raise Machine', q: 'standing calf raise machine form', cues: ['حط مقدمة قدمك على الدرجة، والكعب طايح برا', 'ارتفع على أطراف أصابعك لأعلى نقطة، وثبّت ثانية', 'انزل ببطء لين ينزل الكعب تحت الدرجة', 'إذا ما فيه جهاز: سوّها على درجة وامسك دنبل بيد وحدة'] },
+  backext: { ar: 'جهاز الظهر السفلي ٤٥°', en: '45° Back Extension', q: '45 degree back extension glute form', cues: ['خلّ الوسادة تحت عظم الحوض بالضبط، مو على البطن', 'انزل بظهر مستقيم من الحوض', 'اطلع لين يصير جسمك خط مستقيم، لا تقوّس ظهرك زيادة', 'إذا صار سهل: امسك صحن على صدرك'] },
+  pushdown:{ ar: 'دفع الترايسبس بالكابل', en: 'Cable Triceps Pushdown', q: 'cable triceps pushdown form', cues: ['الأكواع ملزقة على جنبك وثابتة', 'ادفع لين تنفرد يدينك كامل', 'ارجع ببطء لين مستوى الصدر بدون ما تتحرك الأكواع'] },
 };
 
 const PLAN = {
@@ -46,19 +51,27 @@ const PLAN = {
     { id: 'abdm', alt: 'standabd', sets: 2, reps: '15', rest: 30 },
     { id: 'seatslr', sets: 2, reps: '١٢ لكل رجل', rest: 30 },
   ],
-  A: [
+  L1: [
     { id: 'legpress', alt: 'gobsq', sets: 3, reps: '8-10', rest: 150 },
-    { id: 'chest', alt: 'dbbench', sets: 3, reps: '8-10', rest: 120 },
-    { id: 'latpd', alt: 'pullup', sets: 3, reps: '8-10', rest: 120 },
-    { id: 'legcurl', alt: 'dbcurl', sets: 3, reps: '10-12', rest: 90 },
+    { id: 'legext', alt: 'stepup', sets: 3, reps: '12-15', rest: 90 },
+    { id: 'addm', sets: 3, reps: '12-15', rest: 60 },
+    { id: 'lpcalf', alt: 'calf', sets: 3, reps: '12-15', rest: 60 },
     { id: 'abmach', alt: 'suitcase', sets: 3, reps: '12-15', rest: 60 },
   ],
-  B: [
-    { id: 'deadlift', alt: 'ddl', sets: 3, reps: '5', rest: 180 },
+  U: [
+    { id: 'chest', alt: 'dbbench', sets: 3, reps: '8-10', rest: 120 },
+    { id: 'latpd', alt: 'pullup', sets: 3, reps: '8-10', rest: 120 },
     { id: 'shpress', alt: 'ohp', sets: 3, reps: '8-10', rest: 120 },
     { id: 'seatrow', alt: 'row', sets: 3, reps: '10-12', rest: 90 },
-    { id: 'legext', alt: 'stepup', sets: 3, reps: '12-15', rest: 90 },
-    { id: 'pullup', alt: 'latpd', sets: 3, reps: 'أقصى عدد (اترك ١-٢)', rest: 120 },
+    { id: 'latraise', sets: 3, reps: '12-15', rest: 60 },
+    { id: 'pushdown', sets: 3, reps: '10-12', rest: 60 },
+  ],
+  L2: [
+    { id: 'deadlift', alt: 'ddl', sets: 3, reps: '5', rest: 180 },
+    { id: 'legcurl', alt: 'dbcurl', sets: 3, reps: '10-12', rest: 90 },
+    { id: 'backext', sets: 3, reps: '12', rest: 90 },
+    { id: 'stepup', sets: 3, reps: '8 لكل رجل', rest: 90 },
+    { id: 'calf', alt: 'lpcalf', sets: 3, reps: '12-15', rest: 60 },
     { id: 'pallof', alt: 'suitcase', sets: 3, reps: '10 لكل جهة', rest: 60 },
   ],
   prog: [{ id: 'negpull', sets: 3, reps: '4-6 (نزول ٥ ثواني)', rest: 120, noTrack: true }],
